@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سردينكو للمنظفات | جملة وقطاعي</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --primary: #1a1a2e;
@@ -20,6 +16,7 @@
             --white: #ffffff;
             --gray: #6c757d;
             --success: #28a745;
+            --wa: #25d366;
         }
 
         body {
@@ -29,11 +26,7 @@
             background: var(--white);
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
         /* ===== الهيدر ===== */
         header {
@@ -67,9 +60,7 @@
             text-decoration: none;
         }
 
-        .logo span {
-            color: var(--accent);
-        }
+        .logo span { color: var(--accent); }
 
         .nav-links {
             display: flex;
@@ -150,9 +141,7 @@
             line-height: 1.2;
         }
 
-        .hero-text h1 span {
-            color: var(--gold);
-        }
+        .hero-text h1 span { color: var(--gold); }
 
         .hero-text p {
             color: rgba(255,255,255,0.8);
@@ -176,11 +165,7 @@
             backdrop-filter: blur(10px);
         }
 
-        .btn-group {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
 
         .btn {
             padding: 15px 40px;
@@ -192,67 +177,41 @@
             display: inline-block;
             border: none;
             cursor: pointer;
+            font-family: inherit;
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: var(--white);
-        }
-
-        .btn-outline {
-            border: 2px solid var(--white);
-            color: var(--white);
-            background: transparent;
-        }
+        .btn-primary { background: var(--accent); color: var(--white); }
+        .btn-outline { border: 2px solid var(--white); color: var(--white); background: transparent; }
+        .btn-wa { background: var(--wa); color: var(--white); }
+        .btn-full { width: 100%; }
 
         .btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
-        /* ===== قسم الجملة والقطاعي ===== */
-        .pricing-section {
-            padding: 100px 0;
-            background: var(--light);
-        }
+        .hero-image { display: flex; justify-content: center; align-items: center; }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-
-        .section-header p {
-            color: var(--gray);
-            font-size: 1.1rem;
-        }
-
-        .pricing-toggle {
+        .hero-placeholder {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 30px;
             display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 20px;
-            margin-bottom: 50px;
+            font-size: 8rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
         }
 
-        .toggle-btn {
-            padding: 12px 40px;
-            border: 2px solid var(--primary);
-            background: var(--white);
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.3s;
-        }
+        /* ===== العناوين ===== */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .section-header p { color: var(--gray); font-size: 1.1rem; }
 
-        .toggle-btn.active {
-            background: var(--primary);
-            color: var(--white);
-        }
+        /* ===== قسم الأسعار ===== */
+        .pricing-section { padding: 100px 0; background: var(--light); }
 
         .pricing-grid {
             display: grid;
@@ -267,7 +226,6 @@
             text-align: center;
             box-shadow: 0 10px 40px rgba(0,0,0,0.08);
             transition: all 0.3s;
-            position: relative;
         }
 
         .pricing-card:hover {
@@ -275,64 +233,21 @@
             box-shadow: 0 20px 60px rgba(0,0,0,0.15);
         }
 
-        .pricing-card.featured {
-            border: 3px solid var(--gold);
-            transform: scale(1.05);
-        }
-
-        .pricing-card.featured::before {
-            content: 'الأكثر طلباً';
-            position: absolute;
-            top: -15px;
-            right: 50%;
-            transform: translateX(50%);
-            background: var(--gold);
-            color: var(--white);
-            padding: 5px 20px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .pricing-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
+        .pricing-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
 
         .pricing-card .price {
-            font-size: 3rem;
+            font-size: 2rem;
             font-weight: 900;
             color: var(--accent);
             margin: 20px 0;
         }
 
-        .pricing-card .price span {
-            font-size: 1rem;
-            color: var(--gray);
-        }
-
-        .pricing-card ul {
-            list-style: none;
-            margin: 30px 0;
-            text-align: right;
-        }
-
-        .pricing-card ul li {
-            padding: 10px 0;
-            border-bottom: 1px solid var(--light);
-        }
-
-        .pricing-card ul li::before {
-            content: '✓';
-            color: var(--success);
-            margin-left: 10px;
-            font-weight: bold;
-        }
+        .pricing-card ul { list-style: none; margin: 30px 0; text-align: right; }
+        .pricing-card ul li { padding: 10px 0; border-bottom: 1px solid var(--light); }
+        .pricing-card ul li::before { content: '✓'; color: var(--success); margin-left: 10px; font-weight: bold; }
 
         /* ===== المنتجات ===== */
-        .products {
-            padding: 100px 0;
-        }
+        .products { padding: 100px 0; }
 
         .products-grid {
             display: grid;
@@ -348,40 +263,45 @@
             transition: all 0.3s;
         }
 
-        .product-card:hover {
-            transform: translateY(-10px);
-        }
+        .product-card:hover { transform: translateY(-10px); }
 
         .product-image {
             height: 250px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
+            font-size: 6rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
         }
 
-        .product-info {
-            padding: 25px;
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .product-info h3 {
-            margin-bottom: 10px;
-        }
+        .product-image .ph { display: none; }
 
-        .product-info p {
+        .product-info { padding: 25px; }
+        .product-info h3 { margin-bottom: 8px; font-size: 1.2rem; }
+
+        .product-size {
             color: var(--gray);
-            margin-bottom: 15px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
         }
 
         .product-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-top: 15px;
         }
 
         .product-price {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 800;
             color: var(--accent);
         }
@@ -390,23 +310,17 @@
             background: var(--primary);
             color: var(--white);
             border: none;
-            padding: 10px 25px;
+            padding: 10px 20px;
             border-radius: 25px;
             cursor: pointer;
             font-weight: 600;
-            transition: background 0.3s;
+            font-family: inherit;
         }
 
-        .add-to-cart:hover {
-            background: var(--accent);
-        }
+        .add-to-cart:hover { background: var(--accent); }
 
         /* ===== لماذا نحن ===== */
-        .why-us {
-            padding: 100px 0;
-            background: var(--primary);
-            color: var(--white);
-        }
+        .why-us { padding: 100px 0; background: var(--primary); color: var(--white); }
 
         .features-grid {
             display: grid;
@@ -423,58 +337,110 @@
             transition: all 0.3s;
         }
 
-        .feature-item:hover {
-            background: rgba(255,255,255,0.1);
-            transform: translateY(-5px);
-        }
+        .feature-item:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+        .feature-icon { font-size: 3rem; margin-bottom: 20px; }
 
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        /* ===== آراء العملاء ===== */
-        .testimonials {
+        /* ===== قسم الطلب ===== */
+        .order-section {
             padding: 100px 0;
             background: var(--light);
         }
 
-        .testimonials-grid {
+        .order-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: start;
         }
 
-        .testimonial-card {
+        .order-form {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .order-form h3 { margin-bottom: 20px; color: var(--primary); }
+
+        .order-form input,
+        .order-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .order-form input:focus,
+        .order-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .order-form textarea { height: 100px; resize: vertical; }
+
+        .cart-box {
             background: var(--white);
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 120px;
         }
 
-        .stars {
-            color: var(--gold);
-            margin-bottom: 15px;
+        .cart-box h3 { margin-bottom: 20px; color: var(--primary); }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light);
+            font-size: 0.95rem;
         }
 
-        /* ===== CTA Section ===== */
+        .cart-item small { color: var(--gray); display: block; }
+
+        .qty-btns { display: flex; align-items: center; gap: 8px; }
+
+        .qty-btns button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .qty-btns button:hover { background: var(--accent); }
+
+        .empty { color: var(--gray); text-align: center; padding: 20px 0; }
+
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed var(--accent);
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        /* ===== CTA ===== */
         .cta {
-            padding: 100px 0;
+            padding: 80px 0;
             background: linear-gradient(135deg, var(--accent) 0%, #ff6b6b 100%);
             text-align: center;
             color: var(--white);
         }
 
-        .cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
+        .cta h2 { font-size: 2.2rem; margin-bottom: 20px; }
+        .cta p { font-size: 1.1rem; margin-bottom: 25px; opacity: 0.9; }
 
         /* ===== الفوتر ===== */
         footer {
@@ -490,84 +456,79 @@
             margin-bottom: 40px;
         }
 
-        .footer-section h3 {
-            margin-bottom: 20px;
-            color: var(--gold);
-        }
-
+        .footer-section h3 { margin-bottom: 20px; color: var(--gold); }
         .footer-section a {
             color: rgba(255,255,255,0.7);
             text-decoration: none;
             display: block;
             margin-bottom: 10px;
-            transition: color 0.3s;
+        }
+        .footer-section a:hover { color: var(--accent); }
+        .footer-section p { color: rgba(255,255,255,0.7); margin-bottom: 10px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
         }
 
-        .footer-section a:hover {
-            color: var(--accent);
-        }
+        .manager { color: var(--gold); font-weight: 700; }
 
-        .footer-section p {
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 10px;
+        /* ===== زر واتساب العائم ===== */
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--wa);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 999;
         }
 
         /* ===== Responsive ===== */
         @media (max-width: 768px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-
-            .btn-group {
-                justify-content: center;
-            }
-
-            .pricing-toggle {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .nav-links {
-                display: none;
-            }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-placeholder { width: 280px; height: 280px; font-size: 5rem; }
+            .btn-group { justify-content: center; }
+            .order-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .cart-box { position: static; }
         }
     </style>
 </head>
 <body>
-    <!-- الشريط العلوي -->
     <div class="top-bar">
         🚚 توصيل لجميع المحافظات | 📞 اطلب الآن: 01096111613
     </div>
 
-    <!-- الهيدر -->
     <header>
         <nav class="container">
             <a href="#" class="logo">سردينكو<span>.</span></a>
             <ul class="nav-links">
                 <li><a href="#home" class="active">الرئيسية</a></li>
-                <li><a href="#pricing">الأسعار</a></li>
                 <li><a href="#products">المنتجات</a></li>
+                <li><a href="#order">اطلب الآن</a></li>
                 <li><a href="#wholesale">الجملة</a></li>
             </ul>
-            <div class="cart-icon">
+            <div class="cart-icon" onclick="scrollToOrder()">
                 🛒
                 <span class="cart-count">0</span>
             </div>
         </nav>
     </header>
 
-    <!-- Hero -->
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
                     <h1>سردينكو <span>للمنظفات</span></h1>
-                    <p>أجود أنواع المنظفات بأفضل الأسعار. جملة وقطاعي لجميع المحافظات. جودة مضمونة وأسعار لا تقبل المنافسة.</p>
+                    <p>أجود أنواع المنظفات بأفضل الأسعار. جملة وقطاعي لجميع المحافظات.</p>
                     <div class="hero-badges">
                         <span class="badge">🧼 جودة عالية</span>
                         <span class="badge">🚚 توصيل سريع</span>
@@ -575,102 +536,11 @@
                     </div>
                     <div class="btn-group">
                         <a href="#products" class="btn btn-primary">تسوق الآن</a>
-                        <a href="#wholesale" class="btn btn-outline">اطلب جملة</a>
+                        <a href="#order" class="btn btn-outline">اطلب الآن</a>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <div style="width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
-                        📷 صورة المنتج الرئيسية
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم الأسعار (جملة وقطاعي) -->
-    <section class="pricing-section" id="pricing">
-        <div class="container">
-            <div class="section-header">
-                <h2>اختر طريقة الشراء</h2>
-                <p>أسعار مميزة للجملة والقطاعي</p>
-            </div>
-
-            <div class="pricing-toggle">
-                <button class="toggle-btn active" onclick="showRetail()">🛍️ قطاعي</button>
-                <button class="toggle-btn" onclick="showWholesale()">📦 جملة</button>
-            </div>
-
-            <!-- أسعار القطاعي -->
-            <div class="pricing-grid" id="retail-pricing">
-                <div class="pricing-card">
-                    <h3>قطعة واحدة</h3>
-                    <div class="price">اتصل للسعر</div>
-                    <ul>
-                        <li>منتج واحد من اختيارك</li>
-                        <li>جودة مضمونة</li>
-                        <li>توصيل سريع</li>
-                    </ul>
-                    <button class="btn btn-primary" style="width: 100%;">اطلب الآن</button>
-                </div>
-
-                <div class="pricing-card featured">
-                    <h3>باقة التوفير</h3>
-                    <div class="price">اتصل للسعر</div>
-                    <ul>
-                        <li>3 منتجات من اختيارك</li>
-                        <li>توصيل مجاني</li>
-                        <li>هدية مجانية</li>
-                    </ul>
-                    <button class="btn btn-primary" style="width: 100%;">اطلب الآن</button>
-                </div>
-
-                <div class="pricing-card">
-                    <h3>باقة العائلة</h3>
-                    <div class="price">اتصل للسعر</div>
-                    <ul>
-                        <li>6 منتجات من اختيارك</li>
-                        <li>توصيل مجاني</li>
-                        <li>أولوية في التوصيل</li>
-                    </ul>
-                    <button class="btn btn-primary" style="width: 100%;">اطلب الآن</button>
-                </div>
-            </div>
-
-            <!-- أسعار الجملة -->
-            <div class="pricing-grid" id="wholesale-pricing" style="display: none;">
-                <div class="pricing-card">
-                    <h3>باقة المحلات</h3>
-                    <div class="price">اتصل للسعر</div>
-                    <ul>
-                        <li>50 قطعة متنوعة</li>
-                        <li>توصيل مجاني</li>
-                        <li>دعم تسويقي</li>
-                    </ul>
-                    <button class="btn btn-primary" style="width: 100%;">اطلب عرض سعر</button>
-                </div>
-
-                <div class="pricing-card featured">
-                    <h3>باقة الموزعين</h3>
-                    <div class="price">اتصل للسعر</div>
-                    <ul>
-                        <li>120 قطعة متنوعة</li>
-                        <li>توصيل مجاني</li>
-                        <li>مواد تسويقية مجانية</li>
-                        <li>أولوية في التوريد</li>
-                    </ul>
-                    <button class="btn btn-primary" style="width: 100%;">اطلب عرض سعر</button>
-                </div>
-
-                <div class="pricing-card">
-                    <h3>باقة الوكلاء</h3>
-                    <div class="price">اتصل للسعر</div>
-                    <ul>
-                        <li>300+ قطعة</li>
-                        <li>منطقة حصرية</li>
-                        <li>دعم فني وتسويقي كامل</li>
-                        <li>أسعار خاصة للمناسبات</li>
-                    </ul>
-                    <button class="btn btn-primary" style="width: 100%;">تواصل معنا</button>
+                    <div class="hero-placeholder">🧴</div>
                 </div>
             </div>
         </div>
@@ -684,41 +554,97 @@
                 <p>اختر من تشكيلتنا الواسعة</p>
             </div>
             <div class="products-grid">
+
                 <div class="product-card">
-                    <div class="product-image">🧼</div>
+                    <div class="product-image">
+                        <img src="images/soap.jpg" alt="صابون سائل" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <span class="ph">🧼</span>
+                    </div>
                     <div class="product-info">
-                        <h3>صابون سائل</h3>
-                        <p>صابون سائل عالي الجودة</p>
+                        <h3>صابون سائل توب كير</h3>
+                        <p class="product-size">4 لتر - رائحة اللافندر</p>
                         <div class="product-footer">
-                            <span class="product-price">اتصل للسعر</span>
-                            <button class="add-to-cart">أضف للسلة</button>
+                            <span class="product-price">85 ج.م</span>
+                            <button class="add-to-cart" data-name="صابون سائل توب كير" data-price="85">أضف للسلة</button>
                         </div>
                     </div>
                 </div>
 
                 <div class="product-card">
-                    <div class="product-image">🧴</div>
+                    <div class="product-image">
+                        <img src="images/floor.jpg" alt="منظف أرضيات" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <span class="ph">🧴</span>
+                    </div>
                     <div class="product-info">
-                        <h3>منظف أرضيات</h3>
-                        <p>منظف أرضيات برائحة مميزة</p>
+                        <h3>منظف أرضيات توب كير</h3>
+                        <p class="product-size">5 لتر - برائحة الصنوبر</p>
                         <div class="product-footer">
-                            <span class="product-price">اتصل للسعر</span>
-                            <button class="add-to-cart">أضف للسلة</button>
+                            <span class="product-price">70 ج.م</span>
+                            <button class="add-to-cart" data-name="منظف أرضيات توب كير" data-price="70">أضف للسلة</button>
                         </div>
                     </div>
                 </div>
 
                 <div class="product-card">
-                    <div class="product-image">🫧</div>
+                    <div class="product-image">
+                        <img src="images/glass.jpg" alt="منظف زجاج" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <span class="ph">🫧</span>
+                    </div>
                     <div class="product-info">
-                        <h3>منظف زجاج</h3>
-                        <p>منظف زجاج بدون خطوط</p>
+                        <h3>منظف زجاج توب كير</h3>
+                        <p class="product-size">750 مل - بدون خطوط</p>
                         <div class="product-footer">
-                            <span class="product-price">اتصل للسعر</span>
-                            <button class="add-to-cart">أضف للسلة</button>
+                            <span class="product-price">35 ج.م</span>
+                            <button class="add-to-cart" data-name="منظف زجاج توب كير" data-price="35">أضف للسلة</button>
                         </div>
                     </div>
                 </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/air.jpg" alt="معطر جو" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <span class="ph">🌸</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>معطر جو توب كير</h3>
+                        <p class="product-size">500 مل - رائحة الياسمين</p>
+                        <div class="product-footer">
+                            <span class="product-price">45 ج.م</span>
+                            <button class="add-to-cart" data-name="معطر جو توب كير" data-price="45">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/kitchen.jpg" alt="منظف مطبخ" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <span class="ph">🧽</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>منظف مطبخ توب كير</h3>
+                        <p class="product-size">1 لتر - قوي على الدهون</p>
+                        <div class="product-footer">
+                            <span class="product-price">40 ج.م</span>
+                            <button class="add-to-cart" data-name="منظف مطبخ توب كير" data-price="40">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/bathroom.jpg" alt="منظف حمامات" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <span class="ph">🚿</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>منظف حمامات توب كير</h3>
+                        <p class="product-size">2 لتر - مضاد للبكتيريا</p>
+                        <div class="product-footer">
+                            <span class="product-price">55 ج.م</span>
+                            <button class="add-to-cart" data-name="منظف حمامات توب كير" data-price="55">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -755,6 +681,38 @@
         </div>
     </section>
 
+    <!-- قسم الطلب -->
+    <section class="order-section" id="order">
+        <div class="container">
+            <div class="section-header">
+                <h2>إتمام الطلب</h2>
+                <p>املأ بياناتك وهنوصلك لحد الباب</p>
+            </div>
+            <div class="order-grid">
+
+                <!-- الفورم -->
+                <form id="orderForm" class="order-form">
+                    <h3>📋 بيانات الطلب</h3>
+                    <input type="text" id="custName" placeholder="الاسم الكامل *" required>
+                    <input type="tel" id="custPhone" placeholder="رقم الموبايل *" required>
+                    <input type="text" id="custAddress" placeholder="العنوان بالتفصيل (المحافظة - المدينة - الشارع) *" required>
+                    <textarea id="custNotes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+                    <button type="submit" class="btn btn-wa btn-full">📩 إرسال الطلب عبر واتساب</button>
+                </form>
+
+                <!-- السلة -->
+                <div class="cart-box">
+                    <h3>🛒 سلة المشتريات</h3>
+                    <div id="cartItems">
+                        <p class="empty">السلة فاضية - ضيف منتجات من فوق</p>
+                    </div>
+                    <div class="cart-total">الإجمالي: <span id="cartTotal">0</span> ج.م</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta" id="wholesale">
         <div class="container">
@@ -771,53 +729,121 @@
                 <div class="footer-section">
                     <h3>سردينكو.</h3>
                     <p>أجود أنواع المنظفات بأفضل الأسعار. جملة وقطاعي لجميع المحافظات.</p>
+                    <p><strong>تحت إدارة:</strong> <span class="manager">أحمد أحمد عبدالعزيز</span></p>
                 </div>
                 <div class="footer-section">
                     <h3>روابط سريعة</h3>
                     <a href="#home">الرئيسية</a>
                     <a href="#products">المنتجات</a>
-                    <a href="#pricing">الأسعار</a>
+                    <a href="#order">اطلب الآن</a>
                     <a href="#wholesale">الجملة</a>
                 </div>
                 <div class="footer-section">
                     <h3>تواصل معنا</h3>
                     <p>📞 01096111613</p>
-                    <p>📍 ع.المشهدي الزقازيق - الشرقية</p>
+                    <p>📍 الزقازيق - الشرقية</p>
                 </div>
             </div>
-            <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5);">
-                <p>© 2024 سردينكو للمنظفات. جميع الحقوق محفوظة.</p>
+            <div class="footer-bottom">
+                <p>© 2024 سردينكو للمنظفات. جميع الحقوق محفوظة. | تحت إدارة <span class="manager">أحمد أحمد عبدالعزيز</span></p>
             </div>
         </div>
     </footer>
 
+    <!-- زر واتساب العائم -->
+    <a class="wa-float" target="_blank" href="https://wa.me/201096111613">💬 واتساب</a>
+
     <script>
-        // التبديل بين الجملة والقطاعي
-        function showRetail() {
-            document.getElementById('retail-pricing').style.display = 'grid';
-            document.getElementById('wholesale-pricing').style.display = 'none';
-            document.querySelectorAll('.toggle-btn')[0].classList.add('active');
-            document.querySelectorAll('.toggle-btn')[1].classList.remove('active');
-        }
+        // السلة
+        let cart = [];
 
-        function showWholesale() {
-            document.getElementById('retail-pricing').style.display = 'none';
-            document.getElementById('wholesale-pricing').style.display = 'grid';
-            document.querySelectorAll('.toggle-btn')[0].classList.remove('active');
-            document.querySelectorAll('.toggle-btn')[1].classList.add('active');
-        }
-
-        // عداد السلة
-        let cartCount = 0;
         document.querySelectorAll('.add-to-cart').forEach(btn => {
             btn.addEventListener('click', () => {
-                cartCount++;
-                document.querySelector('.cart-count').textContent = cartCount;
+                const name = btn.getAttribute('data-name');
+                const price = parseInt(btn.getAttribute('data-price'));
+                const existing = cart.find(item => item.name === name);
+                if (existing) {
+                    existing.qty++;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                updateCart();
+
+                // تأثير بصري
+                const original = btn.textContent;
                 btn.textContent = '✓ تمت الإضافة';
+                btn.style.background = 'var(--success)';
                 setTimeout(() => {
-                    btn.textContent = 'أضف للسلة';
-                }, 2000);
+                    btn.textContent = original;
+                    btn.style.background = '';
+                }, 1500);
             });
+        });
+
+        function updateCart() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            document.querySelector('.cart-count').textContent = count;
+            document.getElementById('cartTotal').textContent = total;
+
+            const cartBox = document.getElementById('cartItems');
+            if (count === 0) {
+                cartBox.innerHTML = '<p class="empty">السلة فاضية - ضيف منتجات من فوق</p>';
+            } else {
+                cartBox.innerHTML = cart.map((item, i) => `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong>
+                            <small>${item.price} ج.م × ${item.qty} = ${item.price * item.qty} ج.م</small>
+                        </div>
+                        <div class="qty-btns">
+                            <button onclick="changeQty(${i}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="changeQty(${i}, 1)">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function changeQty(index, d) {
+            cart[index].qty += d;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCart();
+        }
+
+        function scrollToOrder() {
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إرسال الفورم
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (cart.length === 0) {
+                alert('⚠️ السلة فاضية! ضيف منتج واحد على الأقل قبل إرسال الطلب.');
+                return;
+            }
+
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const address = document.getElementById('custAddress').value;
+            const notes = document.getElementById('custNotes').value;
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            let msg = `🛒 *طلب جديد من موقع سردينكو*\n\n`;
+            msg += `👤 *الاسم:* ${name}\n`;
+            msg += `📞 *الموبايل:* ${phone}\n`;
+            msg += `📍 *العنوان:* ${address}\n`;
+            if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
+            msg += `\n📦 *المنتجات:*\n`;
+            cart.forEach(item => {
+                msg += `- ${item.name} × ${item.qty} = ${item.price * item.qty} ج.م\n`;
+            });
+            msg += `\n💰 *الإجمالي: ${total} ج.م*`;
+
+            const waLink = `https://wa.me/201096111613?text=${encodeURIComponent(msg)}`;
+            window.open(waLink, '_blank');
         });
 
         // Smooth Scroll
@@ -825,9 +851,7 @@
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
             });
         });
     </script>
